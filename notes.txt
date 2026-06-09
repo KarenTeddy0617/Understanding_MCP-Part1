@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+=======
+Objective:
+Read from a markdown file using MCP and generate summary
+
+
+
+>>>>>>> 94e5421 (Reading a single .md file using mcp and generating the summary)
 Model Context Protocol (MCP) is an open standard designed to connect AI models safely and smoothly to external data and tools. Think of it like a universal USB-C port for AI; instead of building a unique, messy adapter for every single application, database, or folder, everything plugs into one standardized slot
 [ You ] ➡️  [ MCP Host (AI App) ] ➡️ [ MCP Client ] ➡️ [ MCP Server ] ➡️ [ External Data/Tool ]
 . The MCP Host (The AI App)The MCP Host is the main user-facing application where you interact with the AI.What it does: It acts as the "home base" or container that holds the AI model itself and manages the overall workflow.Examples: AI code editors like Cursor or Windsurf, or desktop chatbots like Claude Desktop.2. The MCP Client (The Translator)The MCP Client is a hidden intermediary program running inside the host application.What it does: It translates messages back and forth. When the AI says, "I need the latest sales data," the client formats that request into a standard, structured protocol language and passes it along.Relationship: An AI host app can have multiple clients, with each client establishing a strict 1-to-1 connection to a specific server.3. The MCP Server (The Gatekeeper)The MCP Server is a lightweight piece of software that sits right in front of a specific external system, data source, or tool.What it does: It securely exposes capabilities to the AI client. It handles the messy, complex, and unique code (APIs) of the actual tool and presents it to the AI in a clean format it can understand.What it shares: Servers usually offer Tools (actions the AI can take, like posting to Slack), Resources (data the AI can read, like a database file), and Prompts (pre-made templates).Examples: An MCP server built specifically for GitHub, Google Drive, Postgres Databases, or local computer filesystems
