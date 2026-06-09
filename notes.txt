@@ -16,3 +16,4 @@ In programming, async and await are keywords used to stop your code from freezin
 
 async prepares the computer for multitasking
 When the computer hits the word await, it pauses that specific huge task right where it is. While that huge task is stuck waiting in the background (like a file downloading), the computer jumps away to run your smaller tasks—like keeping the screen moving, letting you type, or loading animations.
+
