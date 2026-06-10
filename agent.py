@@ -48,13 +48,17 @@ async def main():
             #performs MCP handshake:
             #Client:Hello and Server also says:Hello
             print("Connected to MCP Server")
+
             #get available markdowns
             files=await session.call_tool(
                 "list_markdowns",{} #reqd tool in mcp_server
             )
+
             print("Available Markdown Files:\n")
+
             for file in files.content:
                 print(file.text)
+
             '''
             content=[
     TextContent(text="apisinfo.md"),
@@ -64,56 +68,99 @@ async def main():
             '''
 
             print()
+
             selected_file = input(
                 "Enter filename: "
             )
 
-            result=await session.call_tool(
-                "read_markdown", #reqd tool in mcp_server
-                {
-                    "file_name":selected_file
-                }
-            )
-            ''''
-            Client sends:{
-            "tool":"read_markdown", "file_path":"notes.md"}
-            to MCP server.
-            '''
-            #print(result)
-            ''''
-            result is of the form:
-            result = CallToolResult(
-    content=[
-        TextContent(
-            text="# Artificial Intelligence\nAI is ..."
-        )
-    ]
-) #since content is a list--content[0]
-            '''
-            markdown_content=result.content[0].text
-            print("Markdown received")
+            #to choose the reqd mcp tool:summarise/count/extract headings
+            print("\nChoose Operation:\n")
+            print("1. Summarize")
+            print("2. Count Words")
+            print("3. Extract Headings")
 
+            choice = int(input("\nEnter choice: "))
 
-            prompt=ChatPromptTemplate.from_template(
-                """
-                Summarize the following markdown content.
-                Markdown:
-                {content} 
-                """
-            )
+            if choice==1:
+                result=await session.call_tool(
+                    "read_markdown", #reqd tool in mcp_server
+                    {
+                        "file_name":selected_file
+                    }
+                )
 
-            chain=prompt|llm
-            ''''
-            output of prompt goes into LLM
-            '''
-            response=chain.invoke(
-                {
-                    "content": markdown_content
-                }
+                ''''
+                Client sends:{
+                "tool":"read_markdown", "file_path":"notes.md"}
+                to MCP server.
+                '''
+
+                #print(result)
+
+                ''''
+                result is of the form:
+                result = CallToolResult(
+        content=[
+            TextContent(
+                text="# Artificial Intelligence\nAI is ..."
             )
-            #langchain replaces content with markdown_content then sends full prompt to gemini
-            print("\nSUMMARY\n")
-            print(response.content)
+        ]
+    ) #since content is a list--content[0]
+                '''
+
+                markdown_content=result.content[0].text
+                print("Markdown received")
+
+                prompt=ChatPromptTemplate.from_template(
+                    """
+                    Summarize the following markdown content.
+                    Markdown:
+                    {content} 
+                    """
+                )
+
+                chain=prompt|llm
+
+                ''''
+                output of prompt goes into LLM
+                '''
+
+                response=chain.invoke(
+                    {
+                        "content": markdown_content
+                    }
+                )
+
+                #langchain replaces content with markdown_content then sends full prompt to gemini
+                print("\nSUMMARY\n")
+                print(response.content)
+
+            elif choice==2:
+                result = await session.call_tool(
+                    "count_words",
+                    {
+                        "file_name": selected_file
+                    }
+                )
+
+                print(
+                    "\nWord Count:",
+                    result.content[0].text
+                )
+
+            elif choice==3:
+                result = await session.call_tool(
+                    "extract_headings",
+                    {
+                        "file_name": selected_file
+                    }
+                )
+
+                print("\nHeadings:\n")
+
+                for heading in result.content:
+                    print(heading.text)
+
 
 if __name__=="__main__":
     ''''
@@ -121,4 +168,3 @@ if __name__=="__main__":
     Example:import agent-->False.
     '''
     asyncio.run(main()) #runs async function
-
