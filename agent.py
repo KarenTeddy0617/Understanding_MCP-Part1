@@ -48,10 +48,30 @@ async def main():
             #performs MCP handshake:
             #Client:Hello and Server also says:Hello
             print("Connected to MCP Server")
+            #get available markdowns
+            files=await session.call_tool(
+                "list_markdowns",{} #reqd tool in mcp_server
+            )
+            print("Available Markdown Files:\n")
+            for file in files.content:
+                print(file.text)
+            '''
+            content=[
+    TextContent(text="apisinfo.md"),
+    TextContent(text="contributerinfo.md"),
+    TextContent(text="notes.md")
+]
+            '''
+
+            print()
+            selected_file = input(
+                "Enter filename: "
+            )
+
             result=await session.call_tool(
                 "read_markdown", #reqd tool in mcp_server
                 {
-                    "file_path":"notes.md"
+                    "file_name":selected_file
                 }
             )
             ''''
